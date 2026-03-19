@@ -1,0 +1,966 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.3s ease;
+}
+
+body {
+    background-color: #f5f5f5;
+}
+
+.header{
+    position: sticky;
+    top: 0;
+    height: 60px;
+    background-color: #F5F5F5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    margin-left:10px;
+    width:160px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+}
+
+.search{
+    display: flex;
+    align-items: center;
+}
+
+.search-input{
+    margin-left: 30px;
+    font-size: 14px;
+    width: 400px;
+    height: 45px;
+    padding: 10px 15px;
+    border: none;
+    border-left: 1px solid #ddd;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    border-top-left-radius: 25px;
+    border-bottom-left-radius: 25px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-icon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border: none;
+    border-right: 1px solid #ddd;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    width: 50px;
+    height: 45px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-icon:hover {
+    background-color: #f5f5f5;
+}
+
+.fa-magnifying-glass{
+    font-size: 18px;
+    margin-right: 10px;
+    margin-left: 10px;
+    color: #333;
+}
+
+.fa-magnifying-glass:hover{
+    cursor: pointer;
+    transform: scale(1.2);
+}
+
+.btns{
+    margin-left: 30px;
+    margin-right: 20px;
+    width: 50%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 14px;
+    gap: 10px;
+}
+
+.btn{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid transparent;
+}
+
+.btn:hover {
+    background-color: rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.btntext{
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.btn i {
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover i {
+    transform: scale(1.2);
+}
+
+.fa-bars{
+    font-size: 30px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.fa-bars:hover {
+    background-color: rgba(0,0,0,0.05);
+    transform: scale(1.1);
+}
+
+.burger-active {
+    transform: rotate(90deg) !important;
+}
+
+/* Мобильное меню */
+.mobile-menu-open {
+    position: fixed !important;
+    top: 60px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: calc(100vh - 60px) !important;
+    background: white !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding: 20px !important;
+    gap: 15px !important;
+    z-index: 999 !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* css for productbar */
+.productbar{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background-color: black;
+    width: 100%;
+    height: 30px;
+    font-size: 12px;
+    color: white;
+    position: sticky;
+    top: 60px;
+    z-index: 3;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.product {
+    white-space: nowrap;
+    padding: 5px 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.product:hover{
+    color: #ff6b6b;
+    transform: scale(1.05);
+    text-shadow: 0 0 5px rgba(255,107,107,0.5);
+}
+
+/* css for iphone16 image */
+.iphone16{
+    width: 100%;
+    height: 550px;
+    background-image: url(logo/Iphonetop.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* css for main products section */
+.catagories{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+.box{
+    font-size: 14px;
+    margin: 30px;
+    width: 20%;
+    height: 320px;
+    background-color: white;
+    box-shadow: 0px 0px 5px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.box:hover{
+    transform: translateY(-10px);
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+
+.item{
+    margin-bottom: 15px;
+    width: 200px;
+    height: 200px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+
+.itemdescriotion {
+    font-weight: 600;
+    padding: 10px;
+    min-height: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.itemdescriotion:hover {
+    color: #ff6b6b;
+}
+
+.offerprice{
+    margin: 5px;
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.mrp{
+    text-decoration: line-through;
+    color: gray;
+    font-size: 12px;
+    margin: 5px;
+}
+
+.offeravilabe{
+    margin: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 11px;
+    background: #e8f5e9;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.fa-tag{
+    margin-right: 5px;
+}
+
+fieldset{
+    margin-top: 30px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+legend{
+    color: #333;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 0 20px;
+    margin-left: 20px;
+    transition: all 0.3s ease;
+}
+
+.view{
+    width: 100%;
+    margin-top:10px;
+    margin-bottom:10px;
+    display: flex;
+    justify-content: center;
+}
+
+.viewall{
+    padding: 12px 40px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.viewall:hover{
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+}
+
+.viewall:active {
+    transform: scale(0.98);
+}
+
+/* images for smartphones */
+.sp1{ background-image: url(Smartphones/sp1.jpg); }
+.sp2{ background-image: url(Smartphones/sp2.jpg); }
+.sp3{ background-image: url(Smartphones/sp3.jpg); }
+.sp4{ background-image: url(Smartphones/sp4.jpg); }
+.sp5{ background-image: url(Smartphones/sp5.jpg); }
+.sp6{ background-image: url(Smartphones/sp6.jpg); }
+.sp7{ background-image: url(Smartphones/sp7.jpg); }
+.sp8{ background-image: url(Smartphones/sp8.jpg); }
+
+/* images for televisions */
+.tv1{ background-image: url(TV/tv1.jpg); }
+.tv2{ background-image: url(TV/tv2.jpg); }
+.tv3{ background-image: url(TV/tv3.jpg); }
+.tv4{ background-image: url(TV/tv4.jpg); }
+.tv5{ background-image: url(TV/tv5.jpg); }
+.tv6{ background-image: url(TV/tv6.jpg); }
+.tv7{ background-image: url(TV/tv7.jpg); }
+.tv8{ background-image: url(tv8.jpg); }
+
+/* images for apple products */
+.ip1{ background-image: url(Apple_Products/ip1.jpg); }
+.ip2{ background-image: url(Apple_Products/ip2.jpg); }
+.ip3{ background-image: url(Apple_Products/ip3.jpg); }
+.ip4{ background-image: url(Apple_Products/ip4.jpg); }
+.ip5{ background-image: url(Apple_Products/ip5.jpg); }
+.ip6{ background-image: url(Apple_Products/ip6.jpg); }
+.ip7{ background-image: url(Apple_Products/ip7.jpg); }
+.ip8{ background-image: url(Apple_Products/ip8.jpg); }
+.ip9{ background-image: url(Apple_Products/ip9.jpg); }
+.ip10{ background-image: url(Apple_Products/ip10.jpg); }
+.ip11{ background-image: url(Apple_Products/ip11.jpg); }
+.ip12{ background-image: url(Apple_Products/ip12.jpg); }
+
+/* images for laptops */
+.lp1{ background-image: url(Laptops/lp1.jpg); }
+.lp2{ background-image: url(Laptops/lp2.jpg); }
+.lp3{ background-image: url(Laptops/lp3.jpg); }
+.lp4{ background-image: url(Laptops/lp4.jpg); }
+.lp5{ background-image: url(Laptops/lp5.jpg); }
+.lp6{ background-image: url(Laptops/lp6.jpg); }
+.lp7{ background-image: url(Laptops/lp7.jpg); }
+.lp8{ background-image: url(Laptops/lp8.jpg); }
+
+/* images for smartwatches & earbuds */
+.se1{ background-image: url(Smart_Watches_&_Earbuds/se1.jpg); }
+.se2{ background-image: url(Smart_Watches_&_Earbuds/se2.jpg); }
+.se3{ background-image: url(Smart_Watches_&_Earbuds/se3.jpg); }
+.se4{ background-image: url(Smart_Watches_&_Earbuds/se4.jpg); }
+.se5{ background-image: url(Smart_Watches_&_Earbuds/se5.jpg); }
+.se6{ background-image: url(Smart_Watches_&_Earbuds/se6.jpg); }
+.se7{ background-image: url(Smart_Watches_&_Earbuds/se7.jpg); }
+.se8{ background-image: url(Smart_Watches_&_Earbuds/se8.jpg); }
+
+/* images for tablets */
+.tb1{ background-image: url(Tablets/tb1.jpg); }
+.tb2{ background-image: url(Tablets/tb2.jpg); }
+.tb3{ background-image: url(Tablets/tb3.jpg); }
+.tb4{ background-image: url(Tablets/tb4.jpg); }
+.tb5{ background-image: url(Tablets/tb5.jpg); }
+.tb6{ background-image: url(Tablets/tb6.jpg); }
+.tb7{ background-image: url(Tablets/tb7.jpg); }
+.tb8{ background-image: url(Tablets/tb8.jpg); }
+
+/* images for refrigerators */
+.rf1{ background-image: url(Refrigerators/rf1.jpg); }
+.rf2{ background-image: url(Refrigerators/rf2.jpg); }
+.rf3{ background-image: url(Refrigerators/rf3.jpg); }
+.rf4{ background-image: url(Refrigerators/rf4.jpg); }
+.rf5{ background-image: url(Refrigerators/rf5.jpg); }
+.rf6{ background-image: url(Refrigerators/rf6.jpg); }
+.rf7{ background-image: url(Refrigerators/rf7.jpg); }
+.rf8{ background-image: url(Refrigerators/rf8.jpg); }
+
+/* images for microwave ovens */
+.mo1{ background-image: url(Microwave_Ovens/mo1.jpg); }
+.mo2{ background-image: url(Microwave_Ovens/mo2.jpg); }
+.mo3{ background-image: url(Microwave_Ovens/mo3.jpg); }
+.mo4{ background-image: url(Microwave_Ovens/mo4.jpg); }
+.mo5{ background-image: url(Microwave_Ovens/mo5.jpg); }
+.mo6{ background-image: url(Microwave_Ovens/mo6.jpg); }
+.mo7{ background-image: url(Microwave_Ovens/mo7.jpg); }
+.mo8{ background-image: url(Microwave_Ovens/mo8.jpg); }
+
+/* images for air conditioner */
+.ac1{ background-image: url(Air_Conditioners/ac1.jpg); }
+.ac2{ background-image: url(Air_Conditioners/ac2.jpg); }
+.ac3{ background-image: url(Air_Conditioners/ac3.jpg); }
+.ac4{ background-image: url(Air_Conditioners/ac4.jpg); }
+
+/* images for washing machine */
+.wm1{ background-image: url(Washing_Machines/wm1.jpg); }
+.wm2{ background-image: url(Washing_Machines/wm2.jpg); }
+.wm3{ background-image: url(Washing_Machines/wm3.jpg); }
+.wm4{ background-image: url(Washing_Machines/wm4.jpg); }
+.wm5{ background-image: url(Washing_Machines/wm5.jpg); }
+.wm6{ background-image: url(Washing_Machines/wm6.jpg); }
+.wm7{ background-image: url(Washing_Machines/wm7.jpg); }
+.wm8{ background-image: url(Washing_Machines/wm8.jpg); }
+
+/* css for footer */
+footer{
+    width: 100%;
+    height: auto;
+    min-height: 350px;
+    background-color: #222;
+    display: flex;
+    color: lightgrey;
+    justify-content: space-around;
+    padding: 40px 20px;
+}
+
+ul{
+    margin-top: 0;
+}
+
+ul>p{
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #ff6b6b;
+}
+
+ul>div{
+    font-size: 13px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+ul>div:hover{
+    color: white;
+    padding-left: 5px;
+}
+
+/* css for footer input */
+.mail{
+    display: flex;
+    gap: 0;
+    margin-top: 15px;
+}
+
+.mail-input{
+    font-size: 12px;
+    width: 200px;
+    height: 35px;
+    padding: 10px;
+    border: none;
+    border-left: 1px solid #444;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    background-color: #333;
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.mail-input:focus {
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+}
+
+.mail-input::placeholder {
+    color: #999;
+}
+
+.mail-icon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ff6b6b;
+    background-color: white;
+    border: none;
+    border-right: 1px solid #ddd;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    width: 40px;
+    height: 35px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mail-icon:hover {
+    background-color: #f5f5f5;
+    transform: scale(1.05);
+}
+
+.fa-paper-plane{
+    font-size: 12px;
+}
+
+.fa-paper-plane:hover{
+    cursor: pointer;
+    transform: scale(1.2) rotate(-15deg);
+}
+
+/* css for follow us section */
+.follow{
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 15px;
+    margin-top: 20px;
+    color: #ff6b6b;
+}
+
+.followicons {
+    display: flex;
+    gap: 15px;
+}
+
+.fa-square-facebook{
+    font-size: 30px;
+    color: #3b5998;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fa-square-facebook:hover {
+    transform: scale(1.2) rotate(10deg);
+    color: #4267B2;
+}
+
+.fa-square-instagram{
+    font-size: 30px;
+    color: #E1306C;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fa-square-instagram:hover {
+    transform: scale(1.2) rotate(10deg);
+    color: #F77737;
+}
+
+.fa-square-x-twitter{
+    font-size: 30px;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fa-square-x-twitter:hover {
+    transform: scale(1.2) rotate(10deg);
+    color: #333;
+}
+
+.fa-linkedin{
+    font-size: 30px;
+    color: #0077B5;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fa-linkedin:hover {
+    transform: scale(1.2) rotate(10deg);
+    color: #0A66C2;
+}
+
+/* css for last company name */
+.last{
+    width: 100%;
+    background-color: #111;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.company{
+    color: #ff6b6b;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.designby{
+    color: #999;
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* ==================== МОБИЛЬНАЯ ВЕРСИЯ ==================== */
+
+@media (max-width: 1024px) {
+    .box {
+        width: 30%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Header Mobile */
+    .header {
+        height: auto;
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .logo {
+        margin-left: 0;
+        width: 120px;
+        height: 40px;
+    }
+
+    .search {
+        width: 100%;
+        order: 3;
+    }
+
+    .search-input {
+        margin-left: 0;
+        width: calc(100% - 50px);
+        height: 40px;
+        font-size: 12px;
+    }
+
+    .search-icon {
+        width: 50px;
+        height: 40px;
+    }
+
+    .fa-magnifying-glass {
+        font-size: 14px;
+    }
+
+    .btns {
+        width: auto;
+        margin: 0;
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .btn {
+        padding: 6px 10px;
+        border-radius: 6px;
+    }
+
+    .btn i {
+        font-size: 16px;
+    }
+
+    .btntext {
+        font-size: 9px;
+    }
+
+    /* Product Bar Mobile */
+    .productbar {
+        height: 40px;
+        top: auto;
+        font-size: 11px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 0 10px;
+        gap: 5px;
+    }
+
+    .product {
+        font-size: 10px;
+        padding: 8px 12px;
+    }
+
+    /* Banner Mobile */
+    .iphone16 {
+        height: 250px;
+    }
+
+    /* Fieldset Mobile */
+    fieldset {
+        margin: 20px 10px;
+        padding: 15px;
+    }
+
+    legend {
+        font-size: 18px;
+        margin-left: 0;
+    }
+
+    /* Categories Mobile */
+    .catagories {
+        justify-content: space-around;
+    }
+
+    .box {
+        width: 45%;
+        margin: 15px auto;
+        height: 280px;
+    }
+
+    .item {
+        width: 100%;
+        height: 150px;
+        margin-bottom: 10px;
+    }
+
+    .itemdescriotion {
+        font-size: 12px;
+        padding: 8px;
+        height: 40px;
+    }
+
+    .offerprice {
+        font-size: 13px;
+    }
+
+    .mrp {
+        font-size: 11px;
+    }
+
+    .viewall {
+        width: 80px;
+        height: 30px;
+        font-size: 12px;
+        padding: 8px 20px;
+    }
+
+    /* Footer Mobile */
+    footer {
+        flex-direction: column;
+        gap: 25px;
+        padding: 25px 15px;
+    }
+
+    ul>p {
+        font-size: 15px;
+    }
+
+    ul>div {
+        font-size: 12px;
+    }
+
+    .mail {
+        width: 100%;
+    }
+
+    .mail-input {
+        width: calc(100% - 40px);
+    }
+
+    .followicons {
+        gap: 10px;
+    }
+
+    .last {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Header Extra Small */
+    .header {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .logo {
+        width: 100px;
+        height: 35px;
+    }
+
+    .search {
+        width: 100%;
+        order: 3;
+    }
+
+    .search-input {
+        font-size: 11px;
+        height: 35px;
+        margin-left: 0;
+        width: calc(100% - 40px);
+    }
+
+    .search-icon {
+        width: 40px;
+        height: 35px;
+    }
+
+    .btns {
+        width: 100%;
+        margin: 0;
+        gap: 5px;
+    }
+
+    .btn {
+        padding: 5px 8px;
+        font-size: 8px;
+    }
+
+    .btn i {
+        font-size: 14px;
+    }
+
+    /* Product Bar Extra Small */
+    .productbar {
+        font-size: 9px;
+        height: 35px;
+        gap: 3px;
+        padding: 0 5px;
+    }
+
+    .product {
+        font-size: 9px;
+        padding: 5px 8px;
+    }
+
+    /* Banner Extra Small */
+    .iphone16 {
+        height: 180px;
+    }
+
+    /* Fieldset Extra Small */
+    fieldset {
+        margin: 15px 8px;
+        padding: 10px;
+    }
+
+    legend {
+        font-size: 16px;
+    }
+
+    /* Categories Extra Small */
+    .box {
+        width: 48%;
+        margin: 8px auto;
+        height: 250px;
+    }
+
+    .item {
+        height: 120px;
+        margin-bottom: 8px;
+    }
+
+    .itemdescriotion {
+        font-size: 11px;
+    }
+
+    .offerprice {
+        font-size: 12px;
+    }
+
+    .mrp {
+        font-size: 10px;
+    }
+
+    .viewall {
+        width: 70px;
+        height: 28px;
+        font-size: 10px;
+        padding: 6px 15px;
+    }
+
+    /* Footer Extra Small */
+    footer {
+        padding: 15px 10px;
+        gap: 15px;
+    }
+
+    ul>p {
+        font-size: 13px;
+    }
+
+    ul>div {
+        font-size: 11px;
+    }
+
+    .mail-input {
+        height: 32px;
+        font-size: 10px;
+        width: calc(100% - 35px);
+    }
+
+    .mail-icon {
+        width: 35px;
+        height: 32px;
+    }
+
+    .fa-square-facebook,
+    .fa-square-instagram,
+    .fa-square-x-twitter,
+    .fa-linkedin {
+        font-size: 24px;
+    }
+
+    .last {
+        padding: 15px;
+    }
+
+    .company {
+        font-size: 12px;
+    }
+
+    .designby {
+        font-size: 9px;
+    }
+}
